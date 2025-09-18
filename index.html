@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisa - Projeto OPTO Review</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="welcome-popup" class="popup-overlay active">
+        <div class="popup-card">
+            <h1>Bem-vindo(a)!</h1>
+            <p>Somos estudantes desenvolvendo o <strong>OPTO Review</strong>, uma plataforma para ajudar na escolha de produtos de tecnologia com o melhor custo-benefício.</p>
+            <p>Suas respostas neste formulário (3-5 min) são essenciais para construirmos uma ferramenta realmente útil. Coletamos alguns dados (como faixa etária) de forma anônima, apenas para fins de análise estatística.</p>
+            <button id="start-btn" class="btn btn-primary">Começar</button>
+        </div>
+    </div>
+
+    <main id="question-container" class="main-container">
+        <div class="card">
+            <div id="progress-bar-container">
+                <div id="progress-bar"></div>
+            </div>
+            <h2 id="question-text"></h2>
+            <p id="question-description"></p>
+            <div id="question-options" class="options-container">
+                </div>
+            <div class="button-group">
+                <button id="prev-btn" class="btn btn-secondary">Voltar</button>
+                <button id="next-btn" class="btn btn-primary">Próxima</button>
+            </div>
+        </div>
+    </main>
+
+    <div id="thank-you-popup" class="popup-overlay">
+        <div class="popup-card">
+            <h1>Muito Obrigado!</h1>
+            <p>Sua contribuição é extremamente valiosa para o desenvolvimento do OPTO Review.</p>
+            <p>Agradecemos imensamente seu tempo e suas respostas!</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
