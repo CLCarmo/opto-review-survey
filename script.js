@@ -73,7 +73,7 @@ const surveyQuestions = [
         id: 'rankingFatores',
         type: 'ranking',
         text: 'Ao escolher um novo produto, organize os fatores abaixo do MAIS importante para o MENOS importante.',
-        description: 'Clique e arraste para reordenar.',
+        description: 'Pressione e arraste para reordenar.',
         options: [
             { value: 'preco', label: 'O preço do produto' },
             { value: 'desempenho', label: 'O desempenho / a qualidade' },
@@ -112,7 +112,7 @@ const surveyQuestions = [
         id: 'rankingDificuldades',
         type: 'ranking',
         text: 'Organize os desafios abaixo do MAIS difícil para o MENOS difícil ao pesquisar um novo equipamento.',
-        description: 'Clique e arraste para reordenar.',
+        description: 'Pressione e arraste para reordenar.',
         options: [
             { value: 'excessoOpcoes', label: 'O excesso de opções no mercado' },
             { value: 'tecniques', label: 'As informações técnicas complicadas' },
