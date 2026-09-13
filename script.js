@@ -3,7 +3,7 @@
 // =================================================================================
 
 // COLE AQUI A URL GERADA PELO GOOGLE APPS SCRIPT
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwQwT1sPUZKPjIygcJ-OTUZ7VQwaW3iWeUsQNiS0sPLSeHaNZOLrKX99eNe5AN4UDeB/exec'; 
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz3Ku9W4S5c3jOc7NZ3jtVVQLjk5-QnQrtkYNL5Z8lM288EFi-5zHcpC9uBc2Y9MYnfig/exec'; 
 
 // =================================================================================
 // ESTRUTURA DAS PERGUNTAS DO FORMULÁRIO
