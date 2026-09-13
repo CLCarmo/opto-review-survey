@@ -295,6 +295,7 @@ function handleNextQuestion() {
         showQuestion(currentQuestionIndex);
         nextBtn.textContent = (currentQuestionIndex === surveyQuestions.length - 1) ? 'Finalizar' : 'Próxima';
     } else {
+        nextBtn.disabled = true;
         endSurvey();
     }
 }
@@ -364,21 +365,46 @@ function collectAnswer() {
     return answered;
 }
 
-function endSurvey() {
+async function endSurvey() {
     progressBar.style.width = '100%';
     questionContainer.style.display = 'none';
     thankYouPopup.classList.add('active');
-    sendDataToGoogleSheet();
+    await sendDataToGoogleSheet();
 }
 
-function sendDataToGoogleSheet() {
-    fetch(SCRIPT_URL, {
-        method: 'POST',
-        body: JSON.stringify(surveyAnswers),
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    })
-    .catch(error => console.error('Erro (pode ser ignorado se for CORS):', error));
-    console.log('Dados enviados para a planilha:', surveyAnswers);
+async function sendDataToGoogleSheet() {
+    const statusEl = document.getElementById('submit-status');
+    const payload = JSON.stringify(surveyAnswers);
+
+    try {
+        const response = await fetch(SCRIPT_URL, {
+            method: 'POST',
+            redirect: 'follow',
+            credentials: 'omit',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: payload,
+        });
+
+        const result = await response.json();
+        if (!response.ok || result.status === 'error') {
+            throw new Error(result.message || `HTTP ${response.status}`);
+        }
+
+        if (statusEl) statusEl.textContent = 'Respostas registradas na planilha.';
+        console.log('Dados enviados para a planilha:', surveyAnswers);
+    } catch (error) {
+        console.error('Erro ao enviar respostas:', error);
+        const queued = navigator.sendBeacon?.(
+            SCRIPT_URL,
+            new Blob([payload], { type: 'text/plain;charset=utf-8' })
+        );
+
+        if (statusEl) {
+            statusEl.textContent = queued
+                ? 'Não deu para confirmar o envio. Se a planilha não atualizar, recarregue e envie de novo.'
+                : 'Não foi possível enviar. Recarregue a página e tente novamente.';
+        }
+    }
 }
 
 // --- Lógica de Drag and Drop para Ranking ---
